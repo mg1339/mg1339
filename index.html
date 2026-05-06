@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Garage Tycoon — Prototype</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="screen-flash" class="screen-flash"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">&#9881;</span>
+      <span class="brand-name">Garage Tycoon</span>
+      <span class="brand-tag">prototype</span>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-label">Cash</span>
+        <span id="currency" class="stat-value">$0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Cars</span>
+        <span id="car-count" class="stat-value">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Rarest pull</span>
+        <span id="rarest" class="stat-value">&mdash;</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Crates opened</span>
+        <span id="pulls" class="stat-value">0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="crate-panel">
+      <h2 class="panel-title">Mystery Auction Lot</h2>
+      <p class="panel-flavor">A sealed lot from an unknown estate. Could be a rusted runabout. Could be a hidden grail. The auctioneer&rsquo;s not telling.</p>
+
+      <div class="crate-stage">
+        <div id="crate" class="crate" tabindex="0" role="button" aria-label="Open crate">
+          <div class="crate-glow"></div>
+          <div class="crate-shadow"></div>
+          <div class="crate-box">
+            <div class="crate-band"></div>
+            <div class="crate-band crate-band--low"></div>
+            <div class="crate-stencil">LOT&nbsp;&middot;&nbsp;XV</div>
+            <div class="crate-lid"></div>
+            <div class="crate-corner crate-corner--tl"></div>
+            <div class="crate-corner crate-corner--tr"></div>
+            <div class="crate-corner crate-corner--bl"></div>
+            <div class="crate-corner crate-corner--br"></div>
+          </div>
+        </div>
+
+        <div id="reveal" class="reveal hidden" aria-live="polite"></div>
+      </div>
+
+      <div class="crate-controls">
+        <button id="open-crate-btn" class="primary-btn" type="button">
+          <span class="primary-btn-label">Open Crate</span>
+          <span class="primary-btn-cost" id="crate-cost">$300</span>
+        </button>
+        <p id="affordability" class="affordability"></p>
+      </div>
+
+      <details class="odds">
+        <summary>Drop odds</summary>
+        <ul id="odds-list" class="odds-list"></ul>
+      </details>
+    </section>
+
+    <section class="garage-panel">
+      <div class="garage-header">
+        <h2 class="panel-title">Garage</h2>
+        <div class="garage-controls">
+          <label class="control">
+            Sort
+            <select id="sort-select">
+              <option value="rarity-desc">Rarest first</option>
+              <option value="rarity-asc">Most common first</option>
+              <option value="value-desc">Highest value</option>
+              <option value="value-asc">Lowest value</option>
+              <option value="newest">Newest</option>
+              <option value="oldest">Oldest</option>
+            </select>
+          </label>
+          <label class="control">
+            Filter
+            <select id="filter-select">
+              <option value="all">All rarities</option>
+              <option value="common">Common</option>
+              <option value="uncommon">Uncommon</option>
+              <option value="rare">Rare</option>
+              <option value="epic">Epic</option>
+              <option value="legendary">Legendary</option>
+              <option value="mythic">Mythic</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div id="garage-empty" class="garage-empty">
+        Your garage is empty. Open a crate to find your first car.
+      </div>
+      <div id="garage" class="garage" role="list"></div>
+    </section>
+  </main>
+
+  <footer class="footbar">
+    <div class="completion" id="completion"></div>
+    <div class="foot-actions">
+      <button id="reset-btn" class="ghost-btn" type="button" title="Wipe save and start over">Reset save</button>
+      <span class="version">prototype v0</span>
+    </div>
+  </footer>
+
+  <script src="cars.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
